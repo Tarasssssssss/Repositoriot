@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>IF y SWITCH</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .result { border: 1px solid #000; padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplos de IF y SWITCH</h1>
+
+  <h2>IF</h2>
+  <div class="result" id="resultadoIf"></div>
+
+  <h2>SWITCH</h2>
+  <div class="result" id="resultadoSwitch"></div>
+
+<script>
+  // -------------------- IF ----------------------
+  let edad = 20;
+  let mensajeIf = "";
+
+  if (edad < 18) {
+    mensajeIf = "Eres menor de edad.";
+  } else if (edad >= 18 && edad < 65) {
+    mensajeIf = "Eres adulto.";
+  } else {
+    mensajeIf = "Eres mayor.";
+  }
+
+  document.getElementById("resultadoIf").innerHTML = mensajeIf;
+
+  // -------------------- SWITCH ----------------------
+  let dia = 3; // 1=Lunes ... 7=Domingo
+  let mensajeSwitch = "";
+
+  switch (dia) {
+    case 1: mensajeSwitch = "Lunes"; break;
+    case 2: mensajeSwitch = "Martes"; break;
+    case 3: mensajeSwitch = "Miércoles"; break;
+    case 4: mensajeSwitch = "Jueves"; break;
+    case 5: mensajeSwitch = "Viernes"; break;
+    case 6: mensajeSwitch = "Sábado"; break;
+    case 7: mensajeSwitch = "Domingo"; break;
+    default: mensajeSwitch = "Día no válido";
+  }
+
+  document.getElementById("resultadoSwitch").innerHTML = "Hoy es: " + mensajeSwitch;
+</script>
+
+</body>
+</html>

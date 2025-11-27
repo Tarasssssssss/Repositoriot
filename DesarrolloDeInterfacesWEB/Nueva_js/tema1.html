@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apuntes de JavaScript</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f6;
+    margin: 20px;
+}
+
+h1, h2 {
+    color: #0d6efd;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px;
+    border-radius: 8px;
+    overflow:auto;
+}
+
+code {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 3px 6px;
+    border-radius: 5px;
+}
+
+.box {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+
+.blue { background: #3b82f6; }
+.green { background: #10b981; }
+.red { background: #ef4444; }
+.orange { background: #f97316; }
+
+</style>
+</head>
+<body>
+
+<h1>APUNTES COMPLETOS DE JAVASCRIPT</h1>
+
+<!-- INTRODUCCION -->
+<section>
+<h2>1. Introducción a JavaScript</h2>
+<p>JavaScript permite que las páginas web tengan interacción, animaciones, lógica y conexión con el usuario.</p>
+<div class="box blue">JavaScript es el lenguaje de la web</div>
+
+<p>Se escribe en un archivo <code>.js</code> o dentro del HTML:</p>
+
+<pre><code>&lt;script&gt;
+    console.log("Hola desde JS");
+&lt;/script&gt;</code></pre>
+</section>
+
+<!-- HOLA MUNDO -->
+<section>
+<h2>2. Hola Mundo</h2>
+<p>El típico primer programa:</p>
+
+<pre><code>console.log("Hola Mundo");</code></pre>
+
+<p>También se puede mostrar una alerta:</p>
+
+<pre><code>alert("Hola Mundo!");</code></pre>
+</section>
+
+<!-- VARIABLES -->
+<section>
+<h2>3. Variables e interacción con el usuario</h2>
+
+<p>JavaScript tiene 3 formas de declarar variables:</p>
+
+<pre><code>let nombre = "Juan";     // Cambiable
+const PI = 3.1416;       // Constante
+var edad = 20;           // Forma antigua</code></pre>
+
+<h3>Interacción con el usuario:</h3>
+
+<pre><code>let nombre = prompt("¿Cómo te llamas?");
+alert("Hola " + nombre);</code></pre>
+
+<p>Conversión numérica:</p>
+
+<pre><code>let numero = Number(prompt("Ingresa un número")); </code></pre>
+</section>
+
+<!-- CONDICIONALES -->
+<section>
+<h2>4. Condicionales</h2>
+
+<pre><code>let edad = 18;
+
+if (edad >= 18) {
+    console.log("Eres mayor de edad");
+} else {
+    console.log("Eres menor");
+}</code></pre>
+
+<p>Condicional compuesto:</p>
+
+<pre><code>let nota = 7;
+
+if (nota >= 9) {
+    console.log("Sobresaliente");
+} else if (nota >= 7) {
+    console.log("Notable");
+} else {
+    console.log("Aprobado");
+}</code></pre>
+
+<h3>Operador ternario</h3>
+
+<pre><code>let mensaje = (edad >= 18) ? "Mayor" : "Menor";</code></pre>
+</section>
+
+<!-- ARRAYS Y CADENAS -->
+<section>
+<h2>5. Arrays y Cadenas</h2>
+
+<h3>Arrays</h3>
+
+<pre><code>let frutas = ["Manzana", "Pera", "Kiwi"];
+console.log(frutas[0]);</code></pre>
+
+<p>Métodos útiles:</p>
+
+<pre><code>frutas.push("Fresa"); // Añadir
+frutas.pop();         // Quitar último
+frutas.length;        // Tamaño
+</code></pre>
+
+<h3>Cadenas (Strings)</h3>
+
+<pre><code>let texto = "Hola Mundo";
+
+texto.toUpperCase();
+texto.includes("Mundo");
+texto.replace("Hola", "Adiós");
+</code></pre>
+</section>
+
+<!-- OBJETOS -->
+<section>
+<h2>6. Objetos Literales</h2>
+
+<pre><code>let persona = {
+    nombre: "Carlos",
+    edad: 25,
+    ciudad: "Madrid",
+    saludar() {
+        console.log("Hola soy " + this.nombre);
+    }
+};
+
+persona.saludar();
+</code></pre>
+</section>
+
+<!-- BUCLES -->
+<section>
+<h2>7. Bucles</h2>
+
+<h3>For</h3>
+<pre><code>for (let i = 0; i < 5; i++) {
+    console.log(i);
+}</code></pre>
+
+<h3>While</h3>
+<pre><code>let i = 1;
+while (i <= 3) {
+    console.log(i);
+    i++;
+}</code></pre>
+
+<h3>For...of</h3>
+<pre><code>let colores = ["Rojo", "Verde", "Azul"];
+
+for (let c of colores) {
+    console.log(c);
+}</code></pre>
+</section>
+
+<!-- FUNCIONES -->
+<section>
+<h2>8. Funciones</h2>
+
+<h3>Función básica</h3>
+<pre><code>function saludar() {
+    console.log("Hola!");
+}</code></pre>
+
+<h3>Con parámetros</h3>
+<pre><code>function sumar(a, b) {
+    return a + b;
+}
+
+console.log(sumar(2, 3));
+</code></pre>
+
+<h3>Funciones flecha (Arrow Functions)</h3>
+<pre><code>let multiplicar = (a, b) => a * b;</code></pre>
+</section>
+
+</body>
+</html>

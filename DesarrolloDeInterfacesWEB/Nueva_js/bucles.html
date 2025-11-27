@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejemplos de Bucles en JavaScript</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .box { background: #eef; padding: 15px; margin: 15px 0; border-radius: 10px; }
+    pre { background: #222; color: #0f0; padding: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplos de todos los tipos de bucles en JavaScript</h1>
+
+  <div class="box">
+    <h2>Bucle FOR</h2>
+    <pre id="forResult"></pre>
+  </div>
+
+  <div class="box">
+    <h2>Bucle WHILE</h2>
+    <pre id="whileResult"></pre>
+  </div>
+
+  <div class="box">
+    <h2>Bucle DO...WHILE</h2>
+    <pre id="doWhileResult"></pre>
+  </div>
+
+  <div class="box">
+    <h2>FOR...OF (arrays)</h2>
+    <pre id="forOfResult"></pre>
+  </div>
+
+  <div class="box">
+    <h2>FOR...IN (objetos / diccionarios)</h2>
+    <pre id="forInResult"></pre>
+  </div>
+
+  <div class="box">
+    <h2>Bucle sobre array de diccionarios</h2>
+    <pre id="arrayDictResult"></pre>
+  </div>
+
+<script>
+  // === FOR ===
+  let textoFor = "";
+  for (let i = 1; i <= 5; i++) {
+    textoFor += `FOR → Número: ${i}\n`;
+  }
+  document.getElementById("forResult").textContent = textoFor;
+
+  // === WHILE ===
+  let textoWhile = "";
+  let contador = 1;
+  while (contador <= 5) {
+    textoWhile += `WHILE → Contador: ${contador}\n`;
+    contador++;
+  }
+  document.getElementById("whileResult").textContent = textoWhile;
+
+  // === DO WHILE ===
+  let textoDo = "";
+  let x = 1;
+  do {
+    textoDo += `DO WHILE → Valor: ${x}\n`;
+    x++;
+  } while (x <= 5);
+  document.getElementById("doWhileResult").textContent = textoDo;
+
+  // === FOR OF (arrays) ===
+  let frutas = ["Manzana", "Pera", "Naranja", "Kiwi"];
+  let textoForOf = "";
+  for (let fruta of frutas) {
+    textoForOf += `FOR OF → Fruta: ${fruta}\n`;
+  }
+  document.getElementById("forOfResult").textContent = textoForOf;
+
+  // === FOR IN (objetos) ===
+  let persona = {
+    nombre: "Carlos",
+    edad: 25,
+    ciudad: "Madrid"
+  };
+  let textoForIn = "";
+  for (let clave in persona) {
+    textoForIn += `FOR IN → ${clave}: ${persona[clave]}\n`;
+  }
+  document.getElementById("forInResult").textContent = textoForIn;
+
+  // === ARRAY DE DICCIONARIOS ===
+  let usuarios = [
+    { nombre: "Ana", edad: 20 },
+    { nombre: "Luis", edad: 22 },
+    { nombre: "María", edad: 30 }
+  ];
+
+  let textoArrayDict = "";
+  for (let user of usuarios) {
+    textoArrayDict += `Usuario: ${user.nombre}, Edad: ${user.edad}\n`;
+  }
+
+  document.getElementById("arrayDictResult").textContent = textoArrayDict;
+</script>
+</body>
+</html>

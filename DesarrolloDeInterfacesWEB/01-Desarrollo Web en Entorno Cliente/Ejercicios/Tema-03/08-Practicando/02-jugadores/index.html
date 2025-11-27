@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Jugadores</h1>
+    <form id="formJug">
+        <label for="equipo">Nombre del Equipo: </label>
+        <input type="text" name="equipo" id="equipo"><br>
+        <label for="jugador">Nombre del Jugador: </label>
+        <input type="text" name="jugador" id="jugador"><br>
+        <label for="goles">Número de goles: </label>
+        <input type="number" name="goles" id="goles"><br>
+        <label for="tarj-ama">Número de tarjetas Amarillas: </label>
+        <input type="number" name="tarj-ama" id="tarj-ama"><br>
+        <label for="tarj-roja">Número de tarjetas Rojas: </label>
+        <input type="number" name="tarj-roja" id="tarj-roja"><br>
+        <button type="button" id="btn-anadir">Añadir</button><br>
+    </form>
+    <hr>
+    <button type="button" id="btn-mostrar">Mostrar Jugadores</button>
+    <div id="listar"></div>
+    <hr>
+    <div id="estadisticas"></div>
+    <script src="./script.js"></script>
+</body>
+
+</html>

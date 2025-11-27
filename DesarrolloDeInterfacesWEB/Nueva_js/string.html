@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Funciones de Cadenas en JS</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  h1 { color: #333; }
+  .box { background: #f2f2f2; padding: 15px; margin: 10px 0; border-radius: 8px; }
+  pre { background: #222; color: #0f0; padding: 10px; border-radius: 6px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Funciones de Cadenas en JavaScript</h1>
+
+<div class="box"><h2>Resultado</h2><pre id="resultado"></pre></div>
+
+<script>
+let r = document.getElementById('resultado');
+let resultados = [];
+
+let texto = "  Hola Mundo JS  ";
+let texto2 = "javascript";
+
+// toUpperCase / toLowerCase
+resultados.push(`toUpperCase: ${texto2.toUpperCase()}`);
+resultados.push(`toLowerCase: ${texto2.toLowerCase()}`);
+
+// trim / trimStart / trimEnd
+resultados.push(`trim: '${texto.trim()}'`);
+resultados.push(`trimStart: '${texto.trimStart()}'`);
+resultados.push(`trimEnd: '${texto.trimEnd()}'`);
+
+// includes / indexOf / lastIndexOf
+resultados.push(`includes 'Mundo': ${texto.includes('Mundo')}`);
+resultados.push(`indexOf 'o': ${texto.indexOf('o')}`);
+resultados.push(`lastIndexOf 'o': ${texto.lastIndexOf('o')}`);
+
+// length
+resultados.push(`length: ${texto.length}`);
+
+// slice / substring / substr
+resultados.push(`slice(2, 8): '${texto.slice(2,8)}'`);
+resultados.push(`substring(2,8): '${texto.substring(2,8)}'`);
+resultados.push(`substr(2,8): '${texto.substr(2,8)}'`);
+
+// replace / replaceAll
+resultados.push(`replace 'Mundo'->'JS': '${texto.replace('Mundo','JS')}'`);
+resultados.push(`replaceAll 'o'->'0': '${texto.replaceAll('o','0')}'`);
+
+// repeat / concat
+resultados.push(`repeat 3: '${texto2.repeat(3)}'`);
+resultados.push(`concat: '${texto.concat('!', ' Bienvenido')}'`);
+
+// charAt / charCodeAt
+resultados.push(`charAt(1): '${texto.charAt(1)}'`);
+resultados.push(`charCodeAt(1): ${texto.charCodeAt(1)}`);
+
+// startsWith / endsWith
+resultados.push(`startsWith '  Ho': ${texto.startsWith('  Ho')}`);
+resultados.push(`endsWith 'JS  ': ${texto.endsWith('JS  ')}`);
+
+// split
+resultados.push(`split ' ': ${texto.trim().split(' ')}`);
+
+// toString / padStart / padEnd
+resultados.push(`toString: ${(123).toString()}`);
+resultados.push(`padStart(10,'0'): '${texto2.padStart(10,'0')}'`);
+resultados.push(`padEnd(12,'*'): '${texto2.padEnd(12,'*')}'`);
+
+// localeCompare
+resultados.push(`localeCompare('Java'): ${texto2.localeCompare('Java')}`);
+
+// repeat / match / search / replace con regex / includes / endsWith / startsWith
+resultados.push(`match /[A-Z]/g: ${texto.match(/[A-Z]/g)}`);
+resultados.push(`search /Mundo/: ${texto.search(/Mundo/)}`);
+
+r.textContent = resultados.join('\n');
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+body{
+    background-color: pink;
+}
+
+div{
+    background-color: green;
+    border: 3px solid black;
+    width: 300px;
+    height: 300px;
+}
+

@@ -1,0 +1,58 @@
+p{
+    width: 200px;
+    height: 200px;
+    border: 2px solid black;
+}
+#parrafo1{
+    background-color: rgb(255, 0, 0);
+    float: left;
+}
+#parrafo2{
+    background-color: rgb(0, 255, 255);
+    float: left;
+}
+#parrafo3{
+    background-color: rgb(123, 0, 255);
+    
+}
+#fijo{
+    position: fixed;
+    opacity: 0.5;
+    width: 150px;
+    height: 150px;
+    background-color: rgb(176, 176, 68);
+    top: 20px;
+    right: 20px;
+    z-index: 4;
+}
+
+#fijo2{
+    position: fixed;
+    opacity: 0.5;
+    width: 150px;
+    height: 150px;
+    background-color: rgb(176, 115, 68);
+    top: 40px;
+    right: 40px;
+    z-index: 3;
+}
+#fijo3{
+    position: fixed;
+    opacity: 0.5;
+    width: 150px;
+    height: 150px;
+    background-color: rgb(35, 29, 25);
+    top: 60px;
+    right: 60px;
+    z-index: 2;
+}
+#fijo4{
+    position: fixed;
+    opacity: 0.5;
+    width: 150px;
+    height: 150px;
+    background-color: rgb(118, 68, 176);
+    top: 80px;
+    right: 80px;
+    z-index: 1;
+}

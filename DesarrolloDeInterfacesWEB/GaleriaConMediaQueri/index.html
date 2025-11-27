@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./CSS/style.css">
+</head>
+<body>
+    <header>
+        <h1>Galería de imágenes con media queries</h1>
+    </header>
+    <main>
+        <figure>
+            <picture>
+                <source media="(min-width: 1024px)" srcset="./img/imagen1-large.webp">
+                <source media="(min-width: 768px)" srcset="./img/imagen1-medium.webp">
+                <img src="./img/imagen1-small.webp" alt="descripción accesible de la imagen" loading="lazy">
+                <figcaption>Robot con los ojos rojos</figcaption>
+            </picture>
+        </figure>
+        <figure>
+            <picture>
+                <source media="(min-width: 1024px)" srcset="./img/imagen2-large.webp">
+                <source media="(min-width: 768px)" srcset="./img/imagen2-medium.webp">
+                <img src="./img/imagen2-small.webp" alt="descripción accesible de la imagen" loading="lazy">
+                <figcaption>Robot con las flores</figcaption>
+            </picture>
+        </figure>
+        <figure>
+            <picture>
+                <source media="(min-width: 1024px)" srcset="./img/imagen3-large.webp">
+                <source media="(min-width: 768px)" srcset="./img/imagen3-medium.webp">
+                <img src="./img/imagen3-small.webp" alt="descripción accesible de la imagen" loading="lazy">
+                <figcaption>Robot con los ojos azules</figcaption>
+            </picture>
+        </figure>
+        <figure>
+            <picture>
+                <source media="(min-width: 1024px)" srcset="./img/imagen4-large.webp">
+                <source media="(min-width: 768px)" srcset="./img/imagen4-medium.webp">
+                <img src="./img/imagen4-small.webp" alt="descripción accesible de la imagen" loading="lazy">
+                <figcaption>Hombre amarillo</figcaption>
+            </picture>
+        </figure>
+        <figure>
+            <picture>
+                <source media="(min-width: 1024px)" srcset="./img/imagen5-large.webp">
+                <source media="(min-width: 768px)" srcset="./img/imagen5-medium.webp">
+                <img src="./img/imagen5-small.webp" alt="descripción accesible de la imagen" loading="lazy">
+                <figcaption>Mujer plateada</figcaption>
+            </picture>
+        </figure>
+        <figure>
+            <picture>
+                <source media="(min-width: 1024px)" srcset="./img/imagen6-large.webp">
+                <source media="(min-width: 768px)" srcset="./img/imagen6-medium.webp">
+                <img src="./img/imagen6-small.webp" alt="descripción accesible de la imagen" loading="lazy">
+                <figcaption>Hombre television</figcaption>
+            </picture>
+        </figure>
+    </main>
+    <div style="clear: both;"></div>
+    <footer>
+        <h2>Footer</h2>
+    </footer>
+</body>
+</html>

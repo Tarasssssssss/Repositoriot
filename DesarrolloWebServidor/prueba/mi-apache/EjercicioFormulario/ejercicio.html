@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos personales</title>
+</head>
+<body>
+    <h1>Datos personales</h1>
+    <form action="ejercicio.php" method="post">
+        <label for="nombre">Nombre y Apellidos:</label>
+        <input type="text" name="nombre" id="nombre" required><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required><br><br>
+
+        <label for="url">URL Página principal:</label>
+        <input type="url" name="url" id="url" required><br><br>
+
+        <p>Sexo:</p>
+        <!-- Todos los radios deben compartir el mismo name="sexo" -->
+        <input type="radio" name="sexo" id="m" value="Masculino">
+        <label for="m">Masculino</label><br>
+
+        <input type="radio" name="sexo" id="f" value="Femenino">
+        <label for="f">Femenino</label><br>
+
+        <input type="radio" name="sexo" id="o" value="Otro">
+        <label for="o">Otro</label><br>
+
+        <input type="radio" name="sexo" id="n" value="Prefiero no decirlo">
+        <label for="n">No quiero decirlo</label><br><br>
+
+        <label for="conv">Número de convivientes en el domicilio:</label>
+        <input type="number" name="conv" id="conv" required><br><br>
+
+        <p>Aficiones:</p>
+        <!-- Cada checkbox debe tener un value distinto -->
+        <input type="checkbox" name="aficiones[]" id="deporte" value="Deporte">
+        <label for="deporte">Deporte</label><br>
+
+        <input type="checkbox" name="aficiones[]" id="musica" value="Música">
+        <label for="musica">Música</label><br>
+
+        <input type="checkbox" name="aficiones[]" id="cine" value="Cine">
+        <label for="cine">Cine</label><br>
+
+        <input type="checkbox" name="aficiones[]" id="lectura" value="Lectura">
+        <label for="lectura">Lectura</label><br><br>
+
+        <label for="menu">Menú:</label><br>
+        <select name="menu[]" id="menu" multiple size="4">
+            <option value="Pizza">Pizza</option>
+            <option value="Pasta">Pasta</option>
+            <option value="Sushi">Sushi</option>
+            <option value="Hamburguesa">Hamburguesa</option>
+        </select><br><br>
+
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>

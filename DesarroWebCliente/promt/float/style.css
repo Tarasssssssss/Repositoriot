@@ -1,0 +1,28 @@
+/*form *{
+    display: block;
+    background-color: grey;
+    
+}*/
+
+.divcuadro{
+    width: 200px;
+    height: 200px;
+    border: 2px solid black;
+    margin: 10px;
+}
+#divuno{
+    float: left;
+    background-color: red;
+}
+#divdos{
+    float: right;
+    background-color: blue;
+}
+#divclear{
+    clear: both;
+    background-color: white;
+}
+#principal{
+    width: 900px;
+    height: 900px;
+}

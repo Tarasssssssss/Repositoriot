@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Más Eventos JS</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .box { background: #ffe; padding: 15px; margin: 10px 0; border-radius: 10px; }
+    input, button { padding: 8px; margin: 5px 0; }
+    #resultado { margin-top: 20px; font-weight: bold; }
+    #scrollBox { height: 120px; overflow-y: scroll; background: #f2f2f2; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Eventos Avanzados (Parte 2)</h1>
+
+  <div class="box">
+    <h2>Evento: focus / blur</h2>
+    <input type="text" id="inputFocus" placeholder="Haz clic aquí..." />
+  </div>
+
+  <div class="box">
+    <h2>Evento: input (mientras escribes)</h2>
+    <input type="text" id="inputLive" placeholder="Escribe y verás..." />
+  </div>
+
+  <div class="box">
+    <h2>Evento: contextmenu (clic derecho)</h2>
+    <div id="rightClickBox" style="background:#ddd;padding:15px;border-radius:8px;">Haz clic derecho aquí</div>
+  </div>
+
+  <div class="box">
+    <h2>Evento: scroll</h2>
+    <div id="scrollBox">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum a turpis id urna faucibus placerat. Integer blandit malesuada neque, vitae fermentum arcu. Sed vitae justo id nunc fringilla porta. Nullam ac metus sed libero molestie.
+      <br><br>
+      Más texto...<br><br>
+      Más texto...<br><br>
+      Más texto...<br><br>
+      Más texto...
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Evento: change en checkbox</h2>
+    <label><input type="checkbox" id="check1"> Acepto términos</label>
+  </div>
+
+  <div class="box">
+    <h2>Evento: submit avanzado</h2>
+    <form id="formAvanzado">
+      <input type="text" id="datoForm" required placeholder="Introduce algo..." />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <p id="resultado"></p>
+
+<script>
+  const r = document.getElementById("resultado");
+
+  // FOCUS / BLUR
+  const inputFocus = document.getElementById("inputFocus");
+  inputFocus.addEventListener("focus", () => r.textContent = "El input tiene FOCUS");
+  inputFocus.addEventListener("blur", () => r.textContent = "El input perdió el FOCUS");
+
+  // INPUT
+  document.getElementById("inputLive").addEventListener("input", (e) => {
+    r.textContent = `Escribiendo: ${e.target.value}`;
+  });
+
+  // CONTEXTMENU
+  document.getElementById("rightClickBox").addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+    r.textContent = "Has hecho clic DERECHO";
+  });
+
+  // SCROLL
+  document.getElementById("scrollBox").addEventListener("scroll", () => {
+    r.textContent = "Estás haciendo scroll dentro de la caja";
+  });
+
+  // CHECKBOX
+  document.getElementById("check1").addEventListener("change", (e) => {
+    r.textContent = e.target.checked ? "Has marcado la casilla" : "Has desmarcado la casilla";
+  });
+
+  // SUBMIT
+  document.getElementById("formAvanzado").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    let valor = document.getElementById("datoForm").value.trim();
+
+    if (valor === "") {
+      r.textContent = "El campo está vacío";
+    } else {
+      r.textContent = `Formulario enviado con: ${valor}`;
+    }
+  });
+</script>
+</body>
+</html>

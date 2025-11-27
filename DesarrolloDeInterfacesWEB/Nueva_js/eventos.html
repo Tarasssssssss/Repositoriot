@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eventos y Formularios</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .box { padding: 15px; background: #f2f2f2; margin: 10px 0; border-radius: 8px; }
+    input, button { padding: 8px; margin: 5px 0; }
+    #resultado { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Eventos, Listeners y Formularios</h1>
+
+  <div class="box">
+    <h2>Botón con onClick</h2>
+    <button onclick="saludoClick()">Saludar (onClick)</button>
+  </div>
+
+  <div class="box">
+    <h2>Botón con addEventListener</h2>
+    <button id="btnListener">Saludar (EventListener)</button>
+  </div>
+
+  <div class="box">
+    <h2>Formulario con recolección de datos</h2>
+    <form id="formUsuario">
+      <label>Nombre:</label><br>
+      <input type="text" id="nombre" required /><br>
+
+      <label>Edad:</label><br>
+      <input type="number" id="edad" required /><br>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <p id="resultado"></p>
+
+<script>
+  // === onClick directo ===
+  function saludoClick() {
+    document.getElementById('resultado').textContent = "Hola desde onClick!";
+  }
+
+  // === addEventListener ===
+  document.getElementById('btnListener').addEventListener('click', function() {
+    document.getElementById('resultado').textContent = "Hola desde addEventListener!";
+  });
+
+  // === Manejo de formularios ===
+  const form = document.getElementById('formUsuario');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault(); // evita recargar página
+
+    let nombre = document.getElementById('nombre').value;
+    let edad = document.getElementById('edad').value;
+
+    document.getElementById('resultado').textContent = `Usuario: ${nombre}, Edad: ${edad}`;
+  });
+</script>
+</body>
+</html>

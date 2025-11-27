@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Botones con Colores Ciclo</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  .boton { padding: 10px 15px; margin: 5px; border: none; color: #fff; cursor: pointer; border-radius: 5px; }
+  #resetBtn { padding: 10px 20px; margin-bottom: 15px; background: #555; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Botones con Ciclo de Colores</h1>
+  <button id="resetBtn">RESET</button>
+  <div id="container"></div>
+
+<script>
+// Lista de 7 colores
+const colores = ['red', 'green', 'blue', 'orange', 'purple', 'pink', 'brown'];
+const colorDefault = '#888';
+
+// Crear 20 botones
+const container = document.getElementById('container');
+const botones = [];
+
+for (let i = 1; i <= 20; i++) {
+  const btn = document.createElement('button');
+  btn.textContent = `Botón ${i}`;
+  btn.classList.add('boton');
+  btn.style.backgroundColor = colorDefault;
+  btn.dataset.colorIndex = 0; // índice del color actual
+
+  btn.addEventListener('click', () => {
+    console.log(`Soy el botón ${i}`);
+    let index = parseInt(btn.dataset.colorIndex);
+    btn.style.backgroundColor = colores[index];
+    index = (index + 1) % colores.length;
+    btn.dataset.colorIndex = index;
+  });
+
+  container.appendChild(btn);
+  botones.push(btn);
+}
+
+// Botón RESET
+document.getElementById('resetBtn').addEventListener('click', () => {
+  botones.forEach(btn => {
+    btn.style.backgroundColor = colorDefault;
+    btn.dataset.colorIndex = 0;
+  });
+});
+</script>
+</body>
+</html>

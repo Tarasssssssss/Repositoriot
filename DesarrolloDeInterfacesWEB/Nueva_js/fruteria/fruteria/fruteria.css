@@ -1,0 +1,38 @@
+*{
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+header{
+     --s: 150px; /* control the size */
+  --c1: #0D6759;
+  --c2: #E5EDB8;
+  
+  background:
+    linear-gradient(45deg,var(--c1) 12.5%,var(--c2) 0 25%,#0000 0 75%,var(--c2) 0 87.5%,var(--c1) 0)
+     calc(var(--s)/2) calc(var(--s)/2),
+    linear-gradient(45deg,var(--c2) 12.5%,var(--c1) 0 25%,#0000 0 75%,var(--c1) 0 87.5%,var(--c2) 0),
+    repeating-linear-gradient(-45deg,var(--c1) 0 12.5%,var(--c2) 0 25%,var(--c1) 0 37.5%,var(--c2) 0 62.5%);
+  background-size: var(--s) var(--s);
+
+  height: 150px;
+  color: black;
+  line-height: 150px;
+  text-align: center;
+  font-size: 32px;
+}
+
+#botones{
+  height: 100px;
+  background-color: grey;
+  text-align: center;
+  line-height: 100px;
+}
+
+#botones button{
+  font-size: 20px;
+}
+
+#contenedor{
+  background-color: rgba(128, 128, 128, 0.3);
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DOM, E/S y Formularios</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  form { margin-top: 20px; }
+  label { display: block; margin-top: 10px; }
+  input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; }
+  button { margin-top: 15px; padding: 10px 20px; cursor: pointer; }
+  .resultado { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Ejemplos de DOM, E/S y Formularios</h1>
+
+<h2>Formulario HTML5</h2>
+<form id="formHTML5">
+  <label>Nombre (requerido):</label>
+  <input type="text" id="nombre" required placeholder="Tu nombre" />
+
+  <label>Edad (requerido, 1-120):</label>
+  <input type="number" id="edad" min="1" max="120" required />
+
+  <label>Correo (requerido):</label>
+  <input type="email" id="correo" required />
+
+  <label>Contraseña (requerido, mínimo 6 caracteres):</label>
+  <input type="password" id="pass" required minlength="6" />
+
+  <label>Género:</label>
+  <select id="genero">
+    <option value="Hombre">Hombre</option>
+    <option value="Mujer">Mujer</option>
+    <option value="Otro">Otro</option>
+  </select>
+
+  <label>Comentarios:</label>
+  <textarea id="comentarios" placeholder="Escribe algo..."></textarea>
+
+  <button type="submit">Enviar</button>
+</form>
+
+<div class="resultado" id="resultado"></div>
+
+<script>
+// === DOM y Eventos ===
+const form = document.getElementById('formHTML5');
+const resultado = document.getElementById('resultado');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault(); // E/S sin recargar la página
+
+  // Recolección de datos
+  const nombre = document.getElementById('nombre').value;
+  const edad = document.getElementById('edad').value;
+  const correo = document.getElementById('correo').value;
+  const pass = document.getElementById('pass').value;
+  const genero = document.getElementById('genero').value;
+  const comentarios = document.getElementById('comentarios').value;
+
+  // Mostrar resultados en pantalla (E/S)
+  resultado.innerHTML = `
+    <p><strong>Nombre:</strong> ${nombre}</p>
+    <p><strong>Edad:</strong> ${edad}</p>
+    <p><strong>Correo:</strong> ${correo}</p>
+    <p><strong>Contraseña:</strong> ${'*'.repeat(pass.length)}</p>
+    <p><strong>Género:</strong> ${genero}</p>
+    <p><strong>Comentarios:</strong> ${comentarios}</p>
+  `;
+
+  // DOM manipulación: cambiar color del formulario cuando se envía
+  form.style.backgroundColor = '#e0ffe0';
+});
+</script>
+</body>
+</html>

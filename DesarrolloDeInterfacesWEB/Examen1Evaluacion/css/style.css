@@ -1,0 +1,231 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+#barraNavegar{
+    background-color: black;
+    padding: 10px;
+    height: 100%;
+}
+.enlaces{
+    display: inline;
+    text-decoration: none;
+    color: white;
+    border: 1px solid white;
+    padding: 10px 50px 10px 50px;
+    margin-right: 10px;
+}
+.enlaces, a{
+    text-decoration: none;
+    color: white;
+}
+.primero{
+    margin-right: 0px;
+}
+.ultimo{
+    margin-left: -10px;
+}
+
+#left{
+    margin-left: 12%;
+}
+#barraLateral{
+    position: sticky;
+    top: 20px;
+    border: 2px solid black;
+    margin: 20px;
+    margin-left: 8%;
+    width: 15%;
+    float: left;
+}
+.laterales{
+    display: block;
+    align-content: center;
+    margin-left: 12%;
+    color: green;
+}
+#principal{
+    float: left;
+    width: 65%;
+    margin-top: 20px;
+    margin-right: 8%;
+    margin-left: 2%;
+}
+#cuadro1{
+    overflow-y: scroll;
+    border: 2px solid black;
+    margin: 20px 0px 20px 0px;
+    height: 350px;
+}
+#cuadro1 li{
+    margin: 30px;
+}
+#cuadro2{
+    overflow-y: scroll;
+    border: 2px solid black;
+    margin: 20px 0px 20px 0px;
+    height: 350px;
+}
+#cuadro2 li{
+    margin: 30px;
+}
+#cuadro3{
+    overflow-y: scroll;
+    border: 2px solid black;
+    margin: 20px 0px 20px 0px;
+    height: 350px;
+}
+#cuadro3 li{
+    margin: 30px;
+}
+#logo{
+    width: 100px;
+    height: 100px;
+    margin-left: 47%;
+}
+.verde{
+    color: green
+}
+.hr{
+    width: 90%;
+    margin-left: 5%;
+}
+li{
+    margin: 20px;
+}
+.botonVerde{
+    background-color: green;
+    color: white;
+    padding: 2px;
+    margin: 0 auto;
+
+}
+.listaLateral{
+    margin: 0px;
+    margin-left: 20px;
+}
+.izquierda{
+    margin-left: 8px;
+    text-decoration: none;
+    color: green;
+}
+strong{
+    background-color:rgb(242, 242, 234);
+    width: 53%;
+    padding: 3px;
+    padding-left: 18%;
+    border: 2px solid gray;
+    margin: 10px 0px 10px 0px;
+}
+.pequenio{
+    font-size: 0.9rem;
+    padding-left: 10%;
+    width: 63%;
+    color: black;
+}
+.pequenio1{
+    font-size: 0.9rem;
+    padding-left: 26%;
+    width: 47%;
+    color: blue;
+}
+.pequenio2{
+    font-size: 0.9rem;
+    width: 47%;
+    color: brown;
+    padding-left: 26%;
+}
+label{
+    margin: 0 auto;
+}
+input{
+    margin-bottom: 5px 0px 5px 0px;
+}
+.contenido{
+    text-align: center;
+}
+#fijo{
+    position: sticky;
+    bottom: 50px;
+    right: 10px;
+    width: 60%;
+    height: 250px;
+    background-color: rgb(176, 176, 68);
+    z-index: 1;
+    margin-left: 20%;
+}
+.invesible{
+    height: 100px;
+    width: 20%;
+}
+.invesible1{
+    position: static;
+    background-color: rgb(176, 176, 68);
+    float: left;
+    z-index: 1;
+}
+.invesible4{
+    position: static;
+    background-color: rgb(176, 176, 68);
+    float: right;
+    z-index: 1;
+}
+
+
+.invesible1{
+    position: static;
+    background-color: rgb(176, 176, 68);
+    z-index: 1;
+    float: right;
+}
+#tituloPrincipal{
+    text-align: center;
+    font-size: 1.3rem;
+    padding: 20px;
+}
+body{
+    background-image: url(../img/patron.png);
+}
+.tituloCuadro{
+    text-align: center;
+    margin: 10px;
+}
+.imagenLista{
+    height: 15px;
+    width: 15px;
+}
+@media (max-width: 700px) {
+    #barraLateral{
+        margin: 0px;
+    }
+    #cuadro1{
+        margin: 0px;
+    }
+    #cuadro2{
+        margin: 0px;
+    }
+    #cuadro3{
+        margin: 0px;
+    }
+    #principal{
+        width: 45%;
+    }
+    #cuadro1 li{
+        font-size: 1rem;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    #cuadro2 li{
+        font-size: 1rem;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    #cuadro3 li{
+        font-size: 1rem;
+        font-family: 'Courier New', Courier, monospace;
+    }
+}
+
+
+
+
+
+

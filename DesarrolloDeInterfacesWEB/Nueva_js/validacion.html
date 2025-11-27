@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Validación Formularios España</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  form { max-width: 400px; }
+  label { display: block; margin-top: 10px; }
+  input { width: 100%; padding: 8px; margin-top: 5px; }
+  .error { color: red; font-size: 0.9em; }
+  .success { color: green; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>Validación de Formularios España</h1>
+<form id="formulario">
+
+  <label>Código Postal:</label>
+  <input type="text" id="cp" placeholder="5 dígitos" />
+  <span id="cpError" class="error"></span>
+
+  <label>Teléfono móvil:</label>
+  <input type="text" id="movil" placeholder="9 cifras" />
+  <span id="movilError" class="error"></span>
+
+  <label>Teléfono internacional:</label>
+  <input type="text" id="intl" placeholder="Ej: +34 123456789" />
+  <span id="intlError" class="error"></span>
+
+  <label>DNI español:</label>
+  <input type="text" id="dni" placeholder="8 dígitos + letra" />
+  <span id="dniError" class="error"></span>
+
+  <label>NIE español:</label>
+  <input type="text" id="nie" placeholder="X/Y/Z + 7 dígitos + letra" />
+  <span id="nieError" class="error"></span>
+
+  <label>Matrícula coche española:</label>
+  <input type="text" id="matricula" placeholder="Formato: 0000BCD" />
+  <span id="matriculaError" class="error"></span>
+
+  <label>Nombre de usuario:</label>
+  <input type="text" id="usuario" placeholder="4-12 caracteres, letras, números, guion bajo" />
+  <span id="usuarioError" class="error"></span>
+
+  <button type="submit" style="margin-top:15px;">Validar</button>
+</form>
+<script>
+const formulario = document.getElementById('formulario');
+
+formulario.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  let errores = 0;
+
+  // Código Postal (5 dígitos)
+  const cp = document.getElementById('cp').value;
+  const cpRegex = /^\d{5}$/;
+  if(!cpRegex.test(cp)) { document.getElementById('cpError').textContent='Código postal inválido'; errores++; }
+  else { document.getElementById('cpError').textContent=''; }
+
+  // Teléfono móvil (9 cifras)
+  const movil = document.getElementById('movil').value;
+  const movilRegex = /^\d{9}$/;
+  if(!movilRegex.test(movil)) { document.getElementById('movilError').textContent='Teléfono inválido'; errores++; }
+  else { document.getElementById('movilError').textContent=''; }
+
+  // Teléfono internacional (+XX 9 cifras)
+  const intl = document.getElementById('intl').value;
+  const intlRegex = /^\+\d{2,3} \d{9}$/;
+  if(!intlRegex.test(intl)) { document.getElementById('intlError').textContent='Teléfono internacional inválido'; errores++; }
+  else { document.getElementById('intlError').textContent=''; }
+
+  // DNI (8 dígitos + letra mayúscula)
+  const dni = document.getElementById('dni').value;
+  const dniRegex = /^\d{8}[A-Z]$/;
+  if(!dniRegex.test(dni)) { document.getElementById('dniError').textContent='DNI inválido'; errores++; }
+  else { document.getElementById('dniError').textContent=''; }
+
+  // NIE (X/Y/Z + 7 dígitos + letra mayúscula)
+  const nie = document.getElementById('nie').value;
+  const nieRegex = /^[XYZ]\d{7}[A-Z]$/;
+  if(!nieRegex.test(nie)) { document.getElementById('nieError').textContent='NIE inválido'; errores++; }
+  else { document.getElementById('nieError').textContent=''; }
+
+  // Matrícula coche (0000 + 3 consonantes, sin vocales, Ñ, Q)
+  const matricula = document.getElementById('matricula').value;
+  const matriculaRegex = /^\d{4}[BCDFGHJKLMNPRSTVWXYZ]{3}$/i;
+  if(!matriculaRegex.test(matricula)) { document.getElementById('matriculaError').textContent='Matrícula inválida'; errores++; }
+  else { document.getElementById('matriculaError').textContent=''; }
+
+  // Nombre de usuario (4-12, letras, números, guion bajo)
+  const usuario = document.getElementById('usuario').value;
+  const usuarioRegex = /^\w{4,12}$/;
+  if(!usuarioRegex.test(usuario)) { document.getElementById('usuarioError').textContent='Usuario inválido'; errores++; }
+  else { document.getElementById('usuarioError').textContent=''; }
+
+  if(errores===0) alert('Todos los campos son válidos');
+});
+</script>
+</body>
+</html>

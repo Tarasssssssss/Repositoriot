@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio Completo JS</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f2f2f2; }
+        h1 { color: #333; }
+        .box { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        button { padding: 10px; margin-top: 10px; cursor: pointer; }
+        #resultado { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Ejercicio Completo JS</h1>
+
+    <div class="box">
+        <h2>Hola Mundo JavaScript</h2>
+        <button onclick="holaMundo()">Mostrar Hola Mundo</button>
+    </div>
+
+    <div class="box">
+        <h2>Variables e interacción con el usuario</h2>
+        <button onclick="pedirNombre()">Pedir nombre</button>
+    </div>
+
+    <div class="box">
+        <h2>Condicionales</h2>
+        <button onclick="condicionalEdad()">Comprobar edad</button>
+    </div>
+
+    <div class="box">
+        <h2>Arrays y Cadenas</h2>
+        <button onclick="arraysCadenas()">Ejecutar ejemplo</button>
+    </div>
+
+    <div class="box">
+        <h2>Objetos literales</h2>
+        <button onclick="mostrarObjeto()">Mostrar objeto persona</button>
+    </div>
+
+    <div class="box">
+        <h2>Bucles</h2>
+        <button onclick="ejemploBucles()">Ejecutar bucles</button>
+    </div>
+
+    <div class="box">
+        <h2>Funciones</h2>
+        <button onclick="usarFunciones()">Usar funciones</button>
+    </div>
+
+    <p id="resultado"></p>
+
+    <script>
+        function holaMundo() {
+            document.getElementById('resultado').textContent = "Hola Mundo desde JavaScript!";
+        }
+
+        function pedirNombre() {
+            let nombre = prompt("¿Cómo te llamas?");
+            document.getElementById('resultado').textContent = `Hola ${nombre}, ¡bienvenido!`;
+        }
+
+        function condicionalEdad() {
+            let edad = prompt("Introduce tu edad:");
+            edad = Number(edad);
+            if (edad >= 18) {
+                document.getElementById('resultado').textContent = "Eres mayor de edad";
+            } else {
+                document.getElementById('resultado').textContent = "Eres menor de edad";
+            }
+        }
+
+        function arraysCadenas() {
+            let frutas = ["Manzana", "Pera", "Naranja"]; 
+            let cadena = "JavaScript";
+            document.getElementById('resultado').textContent = `Array: ${frutas.join(', ')} | Cadena en mayúsculas: ${cadena.toUpperCase()}`;
+        }
+
+        function mostrarObjeto() {
+            let persona = {
+                nombre: "Carlos",
+                edad: 25,
+                profesion: "Estudiante"
+            };
+            document.getElementById('resultado').textContent = `Persona: Nombre=${persona.nombre}, Edad=${persona.edad}, Profesión=${persona.profesion}`;
+        }
+
+        function ejemploBucles() {
+            let texto = "";
+            for (let i = 1; i <= 5; i++) {
+                texto += `Número ${i} | `;
+            }
+            document.getElementById('resultado').textContent = texto;
+        }
+
+        function sumar(a, b) {
+            return a + b;
+        }
+
+        function usarFunciones() {
+            let resultado = sumar(5, 8);
+            document.getElementById('resultado').textContent = `Resultado de sumar(5, 8) = ${resultado}`;
+        }
+    </script>
+</body>
+</html>

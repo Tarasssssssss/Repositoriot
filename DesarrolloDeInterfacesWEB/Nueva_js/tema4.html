@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Manejo Avanzado del DOM y Eventos</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  .box { padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+  .color { padding: 10px; margin: 5px 0; border-radius: 5px; color: white; cursor: pointer; }
+  .rojo { background-color: red; }
+  .verde { background-color: green; }
+  .azul { background-color: blue; }
+</style>
+</head>
+<body>
+<h1>Manejo Avanzado del DOM y Eventos</h1>
+
+<div class="box" id="contenedor"></div>
+<button id="addDiv">Añadir nuevo DIV</button>
+
+<div class="box" id="eventoBox">Haz clic aquí para ver el efecto burbuja</div>
+
+<script>
+// === Crear elementos y añadir al DOM ===
+const contenedor = document.getElementById('contenedor');
+const addDivBtn = document.getElementById('addDiv');
+
+addDivBtn.addEventListener('click', () => {
+  const nuevoDiv = document.createElement('div');
+  nuevoDiv.textContent = 'Soy un DIV creado con createElement';
+  nuevoDiv.classList.add('color', 'rojo'); // trabajar con clases CSS
+  nuevoDiv.setAttribute('data-id', Date.now()); // atributos data-*
+
+  // Método avanzado de inserción: appendChild / insertBefore / prepend
+  contenedor.appendChild(nuevoDiv);
+
+  // Evento para el div creado
+  nuevoDiv.addEventListener('click', (e) => {
+    console.log('DIV pulsado con data-id:', nuevoDiv.dataset.id);
+    // Cambiar color en ciclo
+    const colores = ['rojo','verde','azul'];
+    let claseActual = colores.find(c => nuevoDiv.classList.contains(c));
+    let index = colores.indexOf(claseActual);
+    nuevoDiv.classList.remove(claseActual);
+    nuevoDiv.classList.add(colores[(index+1)%colores.length]);
+    e.stopPropagation(); // para controlar la burbuja en este ejemplo
+  });
+});
+
+// === Eventos anidados / Efecto Burbuja ===
+const eventoBox = document.getElementById('eventoBox');
+
+eventoBox.addEventListener('click', (e) => {
+  console.log('Evento en caja principal');
+  alert('Evento burbuja: ' + e.type);
+});
+
+// === Catálogo de eventos comunes ===
+// click, dblclick, mouseover, mouseout, mousedown, mouseup
+// keydown, keyup, keypress
+// input, change, focus, blur
+// submit, reset
+// scroll, resize, contextmenu
+
+// === Ejemplo con teclado ===
+document.addEventListener('keydown', (e) => {
+  console.log('Tecla presionada:', e.key);
+});
+
+// === Ejemplo input y focus ===
+const input = document.createElement('input');
+input.placeholder = 'Escribe algo y mira la consola';
+input.classList.add('box');
+document.body.appendChild(input);
+
+input.addEventListener('input', (e) => {
+  console.log('Input actual:', e.target.value);
+});
+input.addEventListener('focus', () => console.log('Input enfocado'));
+input.addEventListener('blur', () => console.log('Input desenfocado'));
+
+</script>
+</body>
+</html>

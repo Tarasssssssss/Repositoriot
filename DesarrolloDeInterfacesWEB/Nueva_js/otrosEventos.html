@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eventos Avanzados</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .box { background: #eef; padding: 15px; margin: 10px 0; border-radius: 10px; }
+    input, button { padding: 8px; margin: 5px 0; }
+    #resultado { margin-top: 15px; font-weight: bold; }
+    #hoverBox { background: #ddd; padding: 20px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Eventos Avanzados en JavaScript</h1>
+
+  <div class="box">
+    <h2>Evento: MouseOver / MouseOut</h2>
+    <div id="hoverBox">Pasa el ratón por encima</div>
+  </div>
+
+  <div class="box">
+    <h2>Evento: Keydown (tecla presionada)</h2>
+    <input type="text" id="inputTecla" placeholder="Escribe algo..." />
+  </div>
+
+  <div class="box">
+    <h2>Evento: Change (cambio en select)</h2>
+    <select id="selectColor">
+      <option value="Rojo">Rojo</option>
+      <option value="Verde">Verde</option>
+      <option value="Azul">Azul</option>
+    </select>
+  </div>
+
+  <div class="box">
+    <h2>Evento: Double Click</h2>
+    <button id="btnDoble">Doble click aquí</button>
+  </div>
+
+  <p id="resultado"></p>
+
+<script>
+  // === MOUSEOVER / MOUSEOUT ===
+  const hoverBox = document.getElementById("hoverBox");
+
+  hoverBox.addEventListener("mouseover", () => {
+    hoverBox.style.background = "#aaf";
+    document.getElementById("resultado").textContent = "Entraste con el ratón";
+  });
+
+  hoverBox.addEventListener("mouseout", () => {
+    hoverBox.style.background = "#ddd";
+    document.getElementById("resultado").textContent = "Saliste con el ratón";
+  });
+
+  // === KEYDOWN ===
+  const inputTecla = document.getElementById("inputTecla");
+
+  inputTecla.addEventListener("keydown", (evento) => {
+    document.getElementById("resultado").textContent = `Has pulsado: ${evento.key}`;
+  });
+
+  // === CHANGE EN SELECT ===
+  const selectColor = document.getElementById("selectColor");
+
+  selectColor.addEventListener("change", () => {
+    document.getElementById("resultado").textContent = `Color seleccionado: ${selectColor.value}`;
+  });
+
+  // === DOUBLE CLICK ===
+  document.getElementById("btnDoble").addEventListener("dblclick", () => {
+    document.getElementById("resultado").textContent = "Has hecho doble click!";
+  });
+</script>
+</body>
+</html>
